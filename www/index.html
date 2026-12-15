@@ -1,0 +1,107 @@
+
+DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyRide Harare</title>
+<style>
+body{font-family:Arial;text-align:center;margin:0;background:#f5f5f5}
+.header{background:#111;color:white;padding:40px 20px}
+.header h1{font-size:32px;margin:0}
+.header p{color:#FFD700}
+.btn{display:block;background:#FFD700;color:black;padding:15px;margin:15px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:18px}
+.btn2{display:block;background:#111;color:white;padding:15px;margin:15px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:18px}
+.form{background:white;margin:15px;padding:20px;border-radius:10px;text-align:left}
+.form h2{text-align:center}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
+.send{width:100%;background:#25D366;color:white;border:none;padding:15px;border-radius:10px;font-size:18px;font-weight:bold}
+.send2{width:100%;background:#111;color:white;border:none;padding:15px;border-radius:10px;font-size:18px;font-weight:bold}
+label{font-size:14px;font-weight:bold}
+.note{font-size:13px;color:#555;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>EasyRide</h1>
+<p>Fast • Safe • Affordable Rides in Harare</p>
+</div>
+
+<a class="btn" href="#booking">Book a Ride</a>
+<a class="btn2" href="#driver">Become a Driver</a>
+<p>From $1.50 • Harare</p>
+
+<div class="form" id="booking">
+<h2>Book a Ride</h2>
+<input id="pickup" placeholder="Pickup location - e.g. CBD">
+<input id="dropoff" placeholder="Drop-off location - e.g. Borrowdale">
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Your Phone - e.g. 077...">
+<button class="send" onclick="book()">Confirm Booking on WhatsApp</button>
+<p id="msg" style="text-align:center;color:red"></p>
+</div>
+
+<div class="form" id="driver">
+<h2>Become a Driver</h2>
+<label>First Name</label>
+<input id="dFirst" placeholder="First Name">
+<label>Surname / Second Name</label>
+<input id="dSurname" placeholder="Surname">
+<label>ID Number</label>
+<input id="dId" placeholder="e.g. 63-1234567-A-12">
+<label>Location</label>
+<input id="dLocation" placeholder="e.g. Chitungwiza, Harare">
+<label>Age</label>
+<input id="dAge" type="number" placeholder="e.g. 28">
+<label>Car Type</label>
+<select id="dCar">
+<option value="">Select Car Type</option>
+<option>Toyota Aqua</option>
+<option>Honda Fit</option>
+<option>Toyota Vitz</option>
+<option>Toyota Corolla</option>
+<option>Other Sedan</option>
+<option>Hatchback</option>
+</select>
+<label>Car Plate</label>
+<input id="dPlate" placeholder="e.g. AFX 1234">
+<label>ID Photo</label>
+<input id="dPhoto" type="file" accept="image/*">
+<p class="note">After tapping Apply, WhatsApp will open. Please ATTACH your ID photo there before sending.</p>
+<button class="send2" onclick="applyDriver()">Apply on WhatsApp</button>
+<p id="msg2" style="text-align:center;color:red"></p>
+</div>
+
+<script>
+function book(){
+let p=document.getElementById('pickup').value;
+let d=document.getElementById('dropoff').value;
+let n=document.getElementById('name').value;
+let ph=document.getElementById('phone').value;
+if(!p || !d || !n || !ph){
+document.getElementById('msg').innerText="Please fill all fields";
+return;
+}
+let text="Hello EasyRide! I want a ride.%0AName: "+n+"%0APhone: "+ph+"%0AFrom: "+p+"%0ATo: "+d;
+window.open("https://api.whatsapp.com/send?phone=263778343316&text="+text);
+}
+function applyDriver(){
+let f=document.getElementById('dFirst').value;
+let s=document.getElementById('dSurname').value;
+let id=document.getElementById('dId').value;
+let loc=document.getElementById('dLocation').value;
+let age=document.getElementById('dAge').value;
+let car=document.getElementById('dCar').value;
+let plate=document.getElementById('dPlate').value;
+if(!f || !s || !id || !loc || !age || !car || !plate){
+document.getElementById('msg2').innerText="Please fill all fields";
+return;
+}
+let text="Hello EasyRide! I want to become a DRIVER.%0AFirst Name: "+f+"%0ASurname: "+s+"%0AID Number: "+id+"%0ALocation: "+loc+"%0AAge: "+age+"%0ACar Type: "+car+"%0ACar Plate: "+plate+"%0A%0A(ID photo attached)";
+window.open("https://api.whatsapp.com/send?phone=263778343316&text="+text);
+}
+</script>
+
+</body>
+</html> d
+ðð
