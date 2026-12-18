@@ -1,1 +1,43 @@
-<h1>EasyRide Loading...</h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyRide</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f2f2f2}
+.top{background:#111;color:#fff;padding:16px;text-align:center;font-size:22px;font-weight:bold}
+.top span{color:#00e676}
+.tabs{display:flex;background:#fff}.tabs button{flex:1;padding:14px;border:0;font-size:16px;font-weight:bold;background:#fff}.tabs button.on{background:#111;color:#fff}
+.card{background:#fff;margin:12px;padding:16px;border-radius:14px;box-shadow:0 2px 8px #0002}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+.btn{width:100%;padding:14px;border:0;border-radius:10px;background:#00c853;color:#fff;font-size:17px;font-weight:bold}
+.btn2{background:#111}.price{font-size:28px;text-align:center;font-weight:bold;margin:10px}
+.map{height:160px;background:#cfe8ff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px}
+.driver{display:flex;justify-content:space-between;align-items:center;background:#f8f8f8;padding:12px;border-radius:10px;margin:8px 0}
+.small{color:#666;font-size:13px}.hidden{display:none}
+</style></head><body>
+<div class="top">Easy<span>Ride</span> 🇿🇼</div>
+<div class="tabs"><button id="tC" class="on" onclick="show('c')">🚖 CLIENT</button><button id="tD" onclick="show('d')">🚗 DRIVER</button></div>
+
+<div id="pageC">
+<div class="card"><div class="map">🗺️ HARARE MAP</div>
+<input id="from" placeholder="📍 Pickup - e.g. Borrowdale"><input id="to" placeholder="🎯 Drop-off - e.g. CBD">
+<select id="type"><option>Economy - $1 per km</option><option>Comfort - $1.5 per km</option><option>XL - $2 per km</option></select>
+<div class="price" id="price">Price: $3.00</div>
+<button class="btn" onclick="requestRide()">REQUEST RIDE →</button></div>
+<div class="card"><b>Nearby Drivers</b><div id="drivers"></div></div>
+<div class="card" id="statusCard"><b>Status:</b> <span id="status">No ride yet</span></div>
+</div>
+
+<div id="pageD" class="hidden">
+<div class="card"><b>Driver Mode</b><p class="small">Go online to receive requests</p>
+<input placeholder="Your Name"><input placeholder="Car - e.g. Toyota Aqua"><button class="btn btn2" onclick="goOnline()">GO ONLINE 🟢</button>
+<p id="online" class="small"></p></div>
+<div class="card"><b>Incoming Requests</b><div id="reqs"><p class="small">No requests yet. When a client requests, it will appear here.</p></div>
+<button class="btn" onclick="accept()">ACCEPT RIDE ✅</button></div>
+</div>
+
+<script>
+function show(x){document.getElementById('pageC').classList.toggle('hidden',x!='c');document.getElementById('pageD').classList.toggle('hidden',x!='d');document.getElementById('tC').classList.toggle('on',x=='c');document.getElementById('tD').classList.toggle('on',x=='d')}
+let drivers=[{n:"Brian - Aqua",d:"0.4 km",r:"4.9⭐",p:"$3.00"},{n:"Tawanda - Swift",d:"0.8 km",r:"4.8⭐",p:"$3.50"},{n:"Chipo - Vitz",d:"1.2 km",r:"5.0⭐",p:"$4.00"}];
+document.getElementById('drivers').innerHTML=drivers.map(d=>`<div class="driver"><div><b>${d.n}</b><div class="small">${d.d} • ${d.r}</div></div><b>${d.p}</b></div>`).join('');
+function requestRide(){let f=document.getElementById('from').value||'Borrowdale';let t=document.getElementById('to').value||'CBD';let p=(Math.random()*5+2).toFixed(2);document.getElementById('price').innerText='Price: $'+p;document.getElementById('status').innerText='🔍 Looking for driver from '+f+' to '+t+'...';document.getElementById('reqs').innerHTML=`<div class="driver"><div><b>${f} → ${t}</b><div class="small">Price $${p} • Client waiting</div></div><b>NEW</b></div>`;setTimeout(()=>{document.getElementById('status').innerText='✅ Driver Brian accepted! Arriving in 3 mins - Aqua, Silver';alert('Driver Found! Brian is coming 🚖')},3000)}
+function goOnline(){document.getElementById('online').innerText='🟢 You are ONLINE - waiting for requests in Harare';alert('You are Online!')}
+function accept(){alert('Ride Accepted! Navigate to client 📍')}
+</script></body></html>
