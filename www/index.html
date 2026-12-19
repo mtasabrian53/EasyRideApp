@@ -40,4 +40,4 @@ document.getElementById('drivers').innerHTML=drivers.map(d=>`<div class="driver"
 function requestRide(){let f=document.getElementById('from').value||'Borrowdale';let t=document.getElementById('to').value||'CBD';let p=(Math.random()*5+2).toFixed(2);document.getElementById('price').innerText='Price: $'+p;document.getElementById('status').innerText='🔍 Looking for driver from '+f+' to '+t+'...';document.getElementById('reqs').innerHTML=`<div class="driver"><div><b>${f} → ${t}</b><div class="small">Price $${p} • Client waiting</div></div><b>NEW</b></div>`;setTimeout(()=>{document.getElementById('status').innerText='✅ Driver Brian accepted! Arriving in 3 mins - Aqua, Silver';alert('Driver Found! Brian is coming 🚖')},3000)}
 function goOnline(){document.getElementById('online').innerText='🟢 You are ONLINE - waiting for requests in Harare';alert('You are Online!')}
 function accept(){alert('Ride Accepted! Navigate to client 📍')}
-</script></body></html>
+</script><div style="text-align:center;background:#fff;margin:12px;padding:16px;border-radius:14px"><b>Need Help?</b><br><a href="mailto:easyride720@gmail.com">📧 easyride720@gmail.com</a></div></body></html>
